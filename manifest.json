@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "benURL · 나의 시간으로 돌아오기",
+  "version": "1.1.0",
+  "description": "미디어 차단, 스크린타임, 제한된 작업용 접속. 설정 완화는 24시간 뒤 적용됩니다.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "tabs", "alarms", "idle", "webNavigation", "declarativeNetRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "benURL · 오늘의 시간", "default_popup": "popup.html"},
+  "options_page": "dashboard.html",
+  "icons": {"16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start"}],
+  "web_accessible_resources": [{"resources": ["blocked.html"], "matches": ["http://*/*", "https://*/*"]}],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'"}
+}
