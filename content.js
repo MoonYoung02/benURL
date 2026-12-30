@@ -1,7 +1,9 @@
 (() => {
   let registered = false, working = false, timer, deadline, style, banner, observer;
   const playing = () => [...document.querySelectorAll('video,audio')].some(v => !v.paused && !v.ended && v.readyState > 1);
+  // Only the home feed is hidden: search results, channels and watch pages stay usable.
   const workCSS = `
+    ytd-browse[page-subtype="home"],
     ytd-watch-next-secondary-results-renderer, #related, ytd-reel-shelf-renderer,
     ytd-rich-section-renderer, ytd-mini-guide-renderer, ytd-guide-renderer,
     .ytp-endscreen-content, .ytp-ce-element, .ytp-autonav-endscreen-upnext-container,
